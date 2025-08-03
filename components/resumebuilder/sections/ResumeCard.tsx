@@ -16,12 +16,17 @@ export default function ResumeCard({ data }: { data: ResumeData }) {
   return (
     <div
       onClick={displayResume}
-      className="flex flex-col px-5 py-2 bg-white rounded-lg h-48 shadow-lg text-sm justify-end cursor-pointer hover:shadow-sm transition-all duration-300"
+      className="flex flex-col px-5 py-2 bg-white rounded-lg h-48 shadow-lg text-sm justify-between cursor-pointer hover:shadow-sm transition-all duration-300"
     >
-      <h3 className="capitalize">{data.title}</h3>
-      <p className="flex-none flex-nowrap">
-        Last Updated: {data.createdAt && formatDate(data.createdAt)}
-      </p>
+      <div>
+        
+      </div>
+      <div className="">
+        <h3 className="capitalize">{data.title}</h3>
+        <p className="flex-none flex-nowrap">
+          Last Updated: {data.createdAt && formatDate(data.createdAt)}
+        </p>
+      </div>
     </div>
   );
 }

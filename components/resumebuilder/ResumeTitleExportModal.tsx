@@ -22,10 +22,15 @@ export default function ResumeTitleExportModal({
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
-  const handleDownload = async () => {
+  async function handleDownload(newResume: boolean = false) {
     try {
       setLoading(true);
       await exportResume(contentRef);
+      const dataToSave = newResume
+        ? (({ resumeId, ...rest }) => rest)(resumeData)
+        : resumeData;
+
+      await saveResume(dataToSave);
       await saveResume(resumeData);
       reset();
       router.push("/resumes");
@@ -36,7 +41,7 @@ export default function ResumeTitleExportModal({
     } finally {
       setLoading(false);
     }
-  };
+  }
 
   return (
     <Modal
@@ -44,8 +49,8 @@ export default function ResumeTitleExportModal({
       onClose={closeModal}
       title="Do you want to name your resume ?"
     >
-      <div className="space-y-4">
-        <div className="flex flex-col space-y-1">
+      <div className="">
+        <div className="flex flex-col space-y-1 py-3">
           <label htmlFor="title">Resume Title</label>
           <input
             type="text"
@@ -65,28 +70,27 @@ export default function ResumeTitleExportModal({
               loading={loading}
               isDisabled={loading}
               value="Export PDF"
-              onClick={handleDownload}
+              onClick={() => handleDownload()}
             />
           </div>
         )}
-        {
-          resumeData.resumeId && 
-          <div className="flex items-center pt-2 gap-3 flex-col sm:flex-row justify-between">
+        {resumeData.resumeId && (
+          <div className="grid grid-cols-2 gap-8 mt-5">
             <PrimaryBtn
               loading={loading}
               isDisabled={loading}
               value="Save as New"
-              onClick={handleDownload}
+              onClick={() => handleDownload(true)}
             />
             <PrimaryBtn
               loading={loading}
               isDisabled={loading}
               value="Update"
               variant="filled"
-              onClick={handleDownload}
+              onClick={() => handleDownload()}
             />
           </div>
-        }
+        )}
       </div>
     </Modal>
   );

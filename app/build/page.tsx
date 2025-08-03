@@ -8,7 +8,7 @@ import ResumeTitleExportModal from "@/components/resumebuilder/ResumeTitleExport
 import { useAuthStore } from "@/utils/authStore";
 import { cn } from "@/utils/helper";
 import { useResumeStore } from "@/utils/useResumeStore";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaChevronLeft, FaChevronRight, FaPrint } from "react-icons/fa";
 
 export default function ResumeBuilderPage() {
@@ -19,16 +19,25 @@ export default function ResumeBuilderPage() {
   const resumeData = useResumeStore((state) => state.data);
   const reset = useResumeStore((state) => state.reset);
   const [formKey, setFormKey] = useState(0);
+  const [isHydrated, setIsHydrated] = useState(false);
 
   const handleReset = () => {
     reset();
     setFormKey((prev) => prev + 1);
   };
 
+
+  useEffect(() => {
+    setIsHydrated(true);
+  }, []);
+
+
   return (
     <DivWrapper className="min-h-[80vh] pt-0">
       <div className="flex flex-col md:flex-row items-center gap-5 justify-between">
-        <p className="">Title : {resumeData.title ?? "Untitled Resume"}</p>
+        <p className="">
+        Title : {isHydrated ? (resumeData?.title || "Untitled Resume") : "Untitled Resume"}
+        </p>
         <div className="flex items-center gap-5">
           <button
             onClick={() => setFormVisible((prev) => !prev)}
@@ -37,7 +46,7 @@ export default function ResumeBuilderPage() {
             {formVisible ? "View Resume" : "Show Content"}
           </button>
           <PrimaryBtn value="Reset" onClick={handleReset} className="py-1.5" />
-          {resumeData.resumeId && (
+          {isHydrated && resumeData.resumeId && (
             <PrimaryBtn value="Save" className="py-1.5" />
           )}
           <button

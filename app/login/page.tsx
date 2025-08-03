@@ -11,7 +11,7 @@ export default function LoginPage() {
 
   function loginUser(user: User){
     setUser(user);
-    router.push("/build");
+    router.push("/resumes");
   }
 
   return (

@@ -41,6 +41,7 @@ export async function saveResume(resumeData: ResumeData) {
   }
 }
 
+
 export async function getAllResumes() {
   try {
     const response = await fetch(apiUrl + "/api/resume", {
