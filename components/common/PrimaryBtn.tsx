@@ -30,7 +30,7 @@ export default function PrimaryBtn({
       onClick={onClick}
       disabled={isDisabled || loading}
       className={cn(
-        "cursor-pointer hover:opacity-80 px-8 text-sm py-2 disabled:opacity-50 bg-gray-200 rounded-4xl shadow-sm",
+        "cursor-pointer hover:opacity-75 px-8 text-sm py-2 disabled:opacity-50 bg-gray-200 rounded-4xl shadow-sm",
         variant === "outlined" &&
           "border-2 border-primary-light text-black bg-white",
         variant === "filled" && "bg-primary border-primary text-white",

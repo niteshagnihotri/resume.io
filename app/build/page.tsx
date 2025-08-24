@@ -34,7 +34,7 @@ export default function ResumeBuilderPage() {
 
   return (
     <DivWrapper className="min-h-[80vh] pt-0">
-      <div className="flex flex-col md:flex-row items-center gap-5 justify-between">
+      <div className="flex flex-col md:flex-row items-center gap-5 justify-between sm:max-w-[794px] mx-auto xl:max-w-full">
         <p className="">
         Title : {isHydrated ? (resumeData?.title || "Untitled Resume") : "Untitled Resume"}
         </p>
@@ -46,9 +46,6 @@ export default function ResumeBuilderPage() {
             {formVisible ? "View Resume" : "Show Content"}
           </button>
           <PrimaryBtn value="Reset" onClick={handleReset} className="py-1.5" />
-          {isHydrated && resumeData.resumeId && (
-            <PrimaryBtn value="Save" className="py-1.5" />
-          )}
           <button
             onClick={() => setShowExportModal(true)}
             className={cn(

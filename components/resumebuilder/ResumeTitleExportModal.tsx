@@ -31,7 +31,6 @@ export default function ResumeTitleExportModal({
         : resumeData;
 
       await saveResume(dataToSave);
-      await saveResume(resumeData);
       reset();
       router.push("/resumes");
       closeModal();
@@ -47,7 +46,7 @@ export default function ResumeTitleExportModal({
     <Modal
       isOpen={isOpen}
       onClose={closeModal}
-      title="Do you want to name your resume ?"
+      title="Export Resume to PDF"
     >
       <div className="">
         <div className="flex flex-col space-y-1 py-3">

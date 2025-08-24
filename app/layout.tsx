@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/nav/Header";
 import DivWrapper from "@/components/common/DivWrapper";
 import { GoogleOAuthProvider } from "@react-oauth/google";
+import { Toaster } from "react-hot-toast";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,6 +37,7 @@ export default function RootLayout({
           <DivWrapper>{children}</DivWrapper>
         </div>
         </GoogleOAuthProvider>
+        <Toaster />
       </body>
     </html>
   );

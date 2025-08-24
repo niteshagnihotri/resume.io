@@ -56,3 +56,20 @@ export async function getAllResumes() {
     throw new Error("Error occured while saving resume data");
   }
 }
+
+
+  export async function deleteResume(id: string) {
+    try {
+      const response = await fetch(apiUrl + `/api/resume/${id}`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+      });
+      const jsonResponse = await response.json();
+      return jsonResponse;
+    } catch (error) {
+      console.log("deleteResume : ", error);
+      throw new Error("Error occured while deleting resume data");
+    }
+  }
+

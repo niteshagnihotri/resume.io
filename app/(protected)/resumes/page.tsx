@@ -9,7 +9,7 @@ import React from 'react'
 
 export default function ResumesPage() {
   const { data: resumes, status } = useQuery({
-    queryKey: ["resumes"],
+    queryKey: ["all_resumes"],
     queryFn: getAllResumes,
   });
 

@@ -5,6 +5,7 @@ import { useFormContext } from "react-hook-form";
 import { FaChevronDown, FaChevronRight, FaTrash } from "react-icons/fa";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { useResumeStore } from "@/utils/useResumeStore";
+import TextAreaInput from "@/components/common/TextAreaInput";
 
 export default function ExperienceSection() {
   const resumeData = useResumeStore((state) => state.data);
@@ -189,7 +190,7 @@ export default function ExperienceSection() {
                 <div className="space-y-2">
                   {exp.description.map((_, bIdx) => (
                     <div key={bIdx} className="flex items-center gap-2">
-                      <TextInput
+                      <TextAreaInput
                         name={`experience.${index}.description.${bIdx}`}
                         register={register}
                         errors={errors}
